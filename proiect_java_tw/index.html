@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofoliu</title>
+  <link rel="stylesheet" href="stil.css">
+  <!-- defer incarca scripturile inainte si le executa dupa ce pagina html e citita -->
+  <script src="js/github.js" defer></script>
+  <script src="js/proiecte.js" defer></script>
+  <script src="js/studii.js" defer></script>
+  <script src="js/pornire.js" defer></script>
+</head>
+<body>
+  <header class="antet">
+    <div class="latime antet-interior">
+      <div class="marca">Portofoliu</div>
+      <div id="profiluri-github" class="profil"></div>
+    </div>
+  </header>
+
+  <main class="latime portofoliu">
+
+    <nav class="navigare" aria-label="Sectiunile portofoliului">
+      <button type="button" class="nav-buton" aria-controls="proiecte" aria-pressed="true">Proiecte</button>
+      <button type="button" class="nav-buton" aria-controls="studii" aria-pressed="false">Studii si experienta</button>
+    </nav>
+
+    <div class="continut">
+      <section id="proiecte" aria-labelledby="titlu-proiecte">
+        <div class="introducere">
+          <h1 id="titlu-proiecte">Proiecte de pe GitHub</h1>
+          <p>Exploreaza repo-urile publice dupa nume, limbaj sau data crearii.</p>
+        </div>
+
+        <form id="formular-github" class="formular">
+          <fieldset id="campuri-github">
+            <label for="conturi-github">Conturi GitHub, separate prin virgula
+              <input id="conturi-github" type="text" autocomplete="off" required aria-describedby="ajutor-github">
+            </label>
+            <p id="ajutor-github">Scrie unul sau mai multe nume de utilizator.</p>
+            <button type="submit" class="buton">Incarca proiectele</button>
+          </fieldset>
+        </form>
+        <p id="erori-github" class="mesaj eroare" role="status"></p>
+
+        <fieldset id="filtre-proiecte" class="filtre" disabled>
+          <legend class="doar-cititor">Filtre pentru proiecte</legend>
+          <label for="cautare">Cauta dupa nume
+            <input id="cautare" type="search" placeholder="Numele proiectului" autocomplete="off">
+          </label>
+          <label for="limbaj">Limbaj
+            <select id="limbaj"><option value="">Toate limbajele</option></select>
+          </label>
+          <label for="ordine">Data crearii
+            <select id="ordine">
+              <option value="noi">Cele mai noi</option>
+              <option value="vechi">Cele mai vechi</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <p id="mesaj-proiecte" class="mesaj" role="status">Introdu conturile GitHub pentru a incarca proiectele.</p>
+        <button id="reincearca" class="buton ascuns" type="button">Incearca din nou</button>
+        <div id="lista-proiecte" class="grila-proiecte"></div>
+
+      </section>
+
+      <section id="studii" class="ascuns" aria-labelledby="titlu-studii">
+        <div class="introducere">
+          <h1 id="titlu-studii">Studii si experienta</h1>
+          <p>Adauga cursuri, studii sau experiente. Inregistrarile se pastreaza in acest browser.</p>
+        </div>
+
+        <div class="grila-studii">
+
+          <form id="formular-studii" class="formular">
+            <h2>Adauga o inregistrare</h2>
+            <fieldset id="campuri-studii">
+              <label for="institutie">Institutie
+                <input id="institutie" name="institutie" type="text" placeholder="Ex. Facultatea de Electronica" required>
+              </label>
+              <label for="perioada">Perioada
+                <input id="perioada" name="perioada" type="text" required>
+              </label>
+              <label for="descriere">Descriere
+                <textarea id="descriere" name="descriere" rows="4" placeholder="Ce ai studiat sau ce ai facut acolo?" required></textarea>
+              </label>
+              <button class="buton" type="submit">Adauga in lista</button>
+            </fieldset>
+            <p id="mesaj-studii" class="mesaj" role="status"></p>
+          </form>
+
+          <div class="istoric">
+            <h2>Parcurs</h2>
+            <p id="istoric-gol" class="istoric-gol">Inca nu ai adaugat nicio inregistrare.</p>
+            <div id="lista-studii" class="lista-studii"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript>Activeaza JavaScript pentru a folosi portofoliul.</noscript>
+  </main>
+</body>
+</html>

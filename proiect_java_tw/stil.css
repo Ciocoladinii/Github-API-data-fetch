@@ -1,0 +1,146 @@
+/* Culorile folosite in ambele sectiuni. */
+:root {
+  --fundal: #fff;
+  --text: #222;
+  --text-secundar: #555;
+  --contur: #ccc;
+  --verde: #42785b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundal);
+  color: var(--text);
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.latime {
+  width: min(760px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.antet { border-bottom: 1px solid var(--contur); }
+
+.antet-interior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 14px;
+}
+
+.marca { font-weight: bold; }
+
+/* Navigarea si vizibilitatea sectiunilor. */
+.portofoliu { padding-block: 20px 36px; }
+
+.navigare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 18px;
+}
+
+.nav-buton, .buton {
+  padding: 5px 9px;
+}
+
+.nav-buton[aria-pressed="true"] { font-weight: bold; }
+
+.introducere { margin-bottom: 16px; }
+.introducere h1 { font-size: 1.8rem; }
+.introducere p { color: var(--text-secundar); }
+.ascuns { display: none; }
+
+/* Ascunde vizual legenda, dar o lasa disponibila cititoarelor de ecran. */
+.doar-cititor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Filtrele si campurile formularului. */
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+.filtre {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+label { display: grid; gap: 4px; min-width: 0; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 8px;
+  border: 1px solid var(--contur);
+  color: var(--text);
+}
+
+textarea { resize: vertical; }
+.buton:disabled { opacity: .6; cursor: default; }
+.mesaj { margin-block: 12px 8px; color: var(--text-secundar); }
+.mesaj:empty { margin: 0; }
+.mesaj.eroare { color: #8c2525; }
+
+/* Listele si cardurile. */
+.grila-proiecte, .grila-studii {
+  display: grid;
+  gap: 12px;
+}
+
+.card {
+  padding: 10px 12px;
+  border: 1px solid #a7c7b2;
+  border-left: 4px solid var(--verde);
+  background: #f5faf6;
+}
+
+.card a { color: #285d3d; }
+
+.card-proiect { display: flex; flex-direction: column; gap: 8px; }
+
+.rand-titlu, .detalii-proiect {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.rand-titlu h2, .card-studiu h3 {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.stele, .detalii-proiect, .eticheta-limbaj, .perioada {
+  color: var(--text-secundar);
+  font-size: .875rem;
+}
+
+.descriere-proiect, .card-studiu p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.formular { max-width: 500px; }
+.formular h2, .istoric h2 { font-size: 1.15rem; margin-bottom: 10px; }
+.formular fieldset, .lista-studii { display: grid; gap: 10px; }
+.formular .buton { justify-self: start; }
+.istoric-gol { color: var(--text-secundar); }
+
+/* Pe ecranele inguste, punem si filtrele pe o singura coloana. */
+@media (max-width: 620px) {
+  .filtre { grid-template-columns: minmax(0, 1fr); }
+}
+
